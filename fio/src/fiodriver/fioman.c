@@ -3296,7 +3296,7 @@ fioman_fiod_frame_write
 		/* No, return error */
 		return -EINVAL;
 
-	if (p_arg->tx_frame > 127)
+	if ((p_arg->tx_frame > 127) || (p_arg->count > FIOMAN_MAX_TX_FRAME_SIZE))
 		return -EINVAL;
 
 	/* TBD: Make sure frame is not already scheduled */
