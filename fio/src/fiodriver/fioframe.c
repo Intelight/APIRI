@@ -56,7 +56,7 @@ extern FIOMSG_TX_FRAME *fioman_remove_frame(FIOMAN_SYS_FIOD *, int);
 -----------------------------------------------------------------------------*/
 
 /* Frame 49: Request Module Status */
-static FIOMSG_TX_FRAME frame_49_init =
+const FIOMSG_TX_FRAME frame_49_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -66,16 +66,27 @@ static FIOMSG_TX_FRAME frame_49_init =
 };
 
 /* Frame 51: Configure Input Filtering */
-static FIOMSG_TX_FRAME frame_51_init =
+const FIOMSG_TX_FRAME frame_51_init =
 {
 	.def_freq	= FIO_HZ_ONCE,
 	.cur_freq	= FIO_HZ_10,
 	.tx_func	= fioman_tx_frame_51,
-	.resp		= true
+	.resp		= true,
+	.len		= FIOMAN_FRAME_NO_51_SIZE
+};
+
+/* Frame 51: Configure Input Filtering (FIOTS1/FIOTS2) */
+const FIOMSG_TX_FRAME frame_51_ext_init =
+{
+	.def_freq	= FIO_HZ_ONCE,
+	.cur_freq	= FIO_HZ_10,
+	.tx_func	= fioman_tx_frame_51,
+	.resp		= true,
+	.len		= FIOMAN_FRAME_NO_51_EXT_SIZE
 };
 
 /* Frame 52: Poll Raw Input Data */
-static FIOMSG_TX_FRAME frame_52_init =
+const FIOMSG_TX_FRAME frame_52_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -85,7 +96,7 @@ static FIOMSG_TX_FRAME frame_52_init =
 };
 
 /* Frame 53: Poll Filtered Input Data */
-static FIOMSG_TX_FRAME frame_53_init =
+const FIOMSG_TX_FRAME frame_53_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -95,7 +106,7 @@ static FIOMSG_TX_FRAME frame_53_init =
 };
 
 /* Frame 54: Poll Filtered Input Data */
-static FIOMSG_TX_FRAME frame_54_init =
+const FIOMSG_TX_FRAME frame_54_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -105,7 +116,7 @@ static FIOMSG_TX_FRAME frame_54_init =
 };
 
 /* Frame 55: Set Outputs Command */
-static FIOMSG_TX_FRAME frame_55_init =
+const FIOMSG_TX_FRAME frame_55_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -114,8 +125,18 @@ static FIOMSG_TX_FRAME frame_55_init =
 	.len		= FIOMAN_FRAME_NO_55_SIZE
 };
 
+/* Frame 55: Set Outputs Command (FIOTS1/FIOTS2) */
+const FIOMSG_TX_FRAME frame_55_ext_init =
+{
+	.def_freq	= FIO_HZ_10,
+	.cur_freq	= FIO_HZ_10,
+	.tx_func	= fioman_tx_frame_55,
+	.resp		= true,
+	.len		= FIOMAN_FRAME_NO_55_EXT_SIZE
+};
+
 /* Frame 60: Module Identification */
-static FIOMSG_TX_FRAME frame_60_init =
+const FIOMSG_TX_FRAME frame_60_init =
 {
 	.def_freq	= FIO_HZ_ONCE,
 	.cur_freq	= FIO_HZ_ONCE,
@@ -124,7 +145,7 @@ static FIOMSG_TX_FRAME frame_60_init =
 };
 
 /* Frame 61: Switch Pack Drivers/CMU Status Request */
-static FIOMSG_TX_FRAME frame_61_init =
+const FIOMSG_TX_FRAME frame_61_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -134,7 +155,7 @@ static FIOMSG_TX_FRAME frame_61_init =
 };
 
 /* Frame 62: Set Outputs Command */
-static FIOMSG_TX_FRAME frame_62_init =
+const FIOMSG_TX_FRAME frame_62_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -144,7 +165,7 @@ static FIOMSG_TX_FRAME frame_62_init =
 };
 
 /* Frame 66: Time and Date Command */
-static FIOMSG_TX_FRAME frame_66_init =
+const FIOMSG_TX_FRAME frame_66_init =
 {
 	.fiod		= {.fiod = FIOD_ALL},
 	.def_freq	= FIO_HZ_1,
@@ -155,7 +176,7 @@ static FIOMSG_TX_FRAME frame_66_init =
 };
 
 /* Frame 67: Switch Pack Drivers/Short Status Request */
-static FIOMSG_TX_FRAME frame_67_init =
+const FIOMSG_TX_FRAME frame_67_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -165,7 +186,7 @@ static FIOMSG_TX_FRAME frame_67_init =
 };
 
 /* Frame 80: SIU/CMU Module Description Request */
-static FIOMSG_TX_FRAME frame_80_init =
+const FIOMSG_TX_FRAME frame_80_init =
 {
 	.def_freq	= FIO_HZ_ONCE,
 	.cur_freq	= FIO_HZ_ONCE,
@@ -174,7 +195,7 @@ static FIOMSG_TX_FRAME frame_80_init =
 };
 
 /* Frame 81: Switch Pack Drivers/CMU Status Request */
-static FIOMSG_TX_FRAME frame_81_init =
+const FIOMSG_TX_FRAME frame_81_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -184,7 +205,7 @@ static FIOMSG_TX_FRAME frame_81_init =
 };
 
 /* Frame 82: CMU Datakey Read Request */
-static FIOMSG_TX_FRAME frame_82_init =
+const FIOMSG_TX_FRAME frame_82_init =
 {
 	.def_freq	= FIO_HZ_ONCE,
 	.cur_freq	= FIO_HZ_ONCE,
@@ -193,7 +214,7 @@ static FIOMSG_TX_FRAME frame_82_init =
 };
 
 /* Frame 83: Switch Pack Drivers/CMU Status Request */
-static FIOMSG_TX_FRAME frame_83_init =
+const FIOMSG_TX_FRAME frame_83_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -203,7 +224,7 @@ static FIOMSG_TX_FRAME frame_83_init =
 };
 
 /* Frame 9: Time and Date Command */
-static FIOMSG_TX_FRAME frame_9_init =
+const FIOMSG_TX_FRAME frame_9_init =
 {
 	.fiod		= {.fiod = FIOD_ALL},
 	.def_freq	= FIO_HZ_1,
@@ -214,7 +235,7 @@ static FIOMSG_TX_FRAME frame_9_init =
 };
 
 /* Frame 0: Load switch drivers */
-static FIOMSG_TX_FRAME frame_0_init =
+const FIOMSG_TX_FRAME frame_0_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -224,7 +245,7 @@ static FIOMSG_TX_FRAME frame_0_init =
 };
 
 /* Frame 1: MMU Inputs/Status Request */
-static FIOMSG_TX_FRAME frame_1_init =
+const FIOMSG_TX_FRAME frame_1_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -233,7 +254,7 @@ static FIOMSG_TX_FRAME frame_1_init =
 };
 
 /* Frame 3: MMU Programming Request */
-static FIOMSG_TX_FRAME frame_3_init =
+const FIOMSG_TX_FRAME frame_3_init =
 {
 	.def_freq	= FIO_HZ_1,
 	.cur_freq	= FIO_HZ_1,
@@ -242,7 +263,7 @@ static FIOMSG_TX_FRAME frame_3_init =
 };
 
 /* Frame 10/11: Set Outputs/Poll Inputs TFBIU 1&2 */
-static FIOMSG_TX_FRAME frame_10_11_init =
+const FIOMSG_TX_FRAME frame_10_11_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -252,7 +273,7 @@ static FIOMSG_TX_FRAME frame_10_11_init =
 };
 
 /* Frame 12/13: Set Outputs/Poll Inputs TFBIU 3&4 */
-static FIOMSG_TX_FRAME frame_12_13_init =
+const FIOMSG_TX_FRAME frame_12_13_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -262,7 +283,7 @@ static FIOMSG_TX_FRAME frame_12_13_init =
 };
 
 /* Frame 18: Outputs transfer frame */
-static FIOMSG_TX_FRAME frame_18_init =
+const FIOMSG_TX_FRAME frame_18_init =
 {
 	.fiod		= {.fiod = FIOD_ALL},
 	.def_freq	= FIO_HZ_10,
@@ -272,7 +293,7 @@ static FIOMSG_TX_FRAME frame_18_init =
 };
 
 /* Frame 20_23: BIU Call Data Request*/
-static FIOMSG_TX_FRAME frame_20_23_init =
+const FIOMSG_TX_FRAME frame_20_23_init =
 {
 	.def_freq	= FIO_HZ_10,
 	.cur_freq	= FIO_HZ_10,
@@ -281,12 +302,152 @@ static FIOMSG_TX_FRAME frame_20_23_init =
 };
 
 /* Frame 24_27: BIU Reset/Diagnostic Request */
-static FIOMSG_TX_FRAME frame_24_27_init =
+const FIOMSG_TX_FRAME frame_24_27_init =
 {
 	.def_freq	= FIO_HZ_1,
 	.cur_freq	= FIO_HZ_1,
 	.resp		= true,
 	.len		= FIOMAN_FRAME_NO_24_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_138_141_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_138_141,
+	.len		= FIOMAN_FRAME_NO_138_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_148_151_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_148_151,
+	.len		= FIOMAN_FRAME_NO_148_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_152_155_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= NULL,
+	.len		= FIOMAN_FRAME_NO_1_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_177_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_177,
+	.len		= FIOMAN_FRAME_NO_177_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_179_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_179,
+	.len		= FIOMAN_FRAME_NO_179_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_180_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_180,
+	.len		= FIOMAN_FRAME_NO_180_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_181_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_181,
+	.len		= FIOMAN_FRAME_NO_181_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_182_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_182,
+	.len		= FIOMAN_FRAME_NO_182_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_183_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_183,
+	.len		= FIOMAN_FRAME_NO_183_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_188_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_188,
+	.len		= FIOMAN_FRAME_NO_188_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_189_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_189,
+	.len		= FIOMAN_FRAME_NO_189_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_208_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= NULL,
+	.len		= FIOMAN_FRAME_NO_208_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_209_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_209,
+	.len		= FIOMAN_FRAME_NO_209_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_210_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= NULL,
+	.len		= FIOMAN_FRAME_NO_210_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_211_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_211,
+	.len		= FIOMAN_FRAME_NO_211_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_190_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= NULL,
+	.len		= FIOMAN_FRAME_NO_190_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_195_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_195,
+	.len		= FIOMAN_FRAME_NO_195_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_128_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= NULL,
+	.len		= FIOMAN_FRAME_NO_128_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_129_init =
+{
+	.info.frequency = FIO_HZ_10,
+	.rx_func 	= fioman_rx_frame_129,
+	.len		= FIOMAN_FRAME_NO_129_SIZE
+};
+
+const FIOMSG_RX_FRAME frame_131_init =
+{
+	.info.frequency = FIO_HZ_1,
+	.rx_func 		= fioman_rx_frame_131,
+	.len			= FIOMAN_FRAME_NO_131_SIZE
 };
 
 /*  Private API declaration (prototype) section.
@@ -391,48 +552,6 @@ fioman_ready_generic_tx_frame
 
 /*****************************************************************************/
 /*
-This function is used to ready request frame 49 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-void *
-fioman_ready_frame_49
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 49 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_49_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_49_init, sizeof( frame_49_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_49;
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_49] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_49] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
 This function is called when a frame 49 is to be TX'ed.
 */
 /*****************************************************************************/
@@ -444,68 +563,12 @@ fioman_tx_frame_49
 )
 {
 	FIOMAN_SYS_FIOD		*p_sys_fiod;	/* For access to System info */
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 49\n" );*/
-/* TEG DEL */
 	/* Copy status reset bits */
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_tx_frame->fioman_context;
 	/* Copy data from FIOD System buffers */
 	FIOMSG_PAYLOAD( p_tx_frame )->frame_info[0] = p_sys_fiod->status_reset;
 
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 51 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-void *
-fioman_ready_frame_51
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-	u16	tx_len = FIOMAN_FRAME_NO_51_SIZE;
-	FIO_DEVICE_TYPE	device_type = p_sys_fiod->fiod.fiod;
-
-	/* Default is 2070-2A, exceptions follow */
-	if ((device_type == FIOTS1) || (device_type == FIOTS2))
-		/* 2070-8 or 2070-2N */
-		tx_len = FIOMAN_FRAME_NO_51_SIZE + 168;
-
-	/* kalloc the actual frame 55 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1 + tx_len,
-		GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_51_init, sizeof( frame_51_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_51;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		p_tx->len = tx_len;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_51] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_51] = p_tx->cur_freq;
-		/*pr_debug("frame %d ready(%llu), when=%llu, freq=%d\n", FIOMAN_FRAME_NO_51, FIOMSG_CURRENT_TIME.tv64,
-				p_tx->when.tv64, p_tx->cur_freq);*/
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
 }
 
 /*****************************************************************************/
@@ -524,9 +587,6 @@ fioman_tx_frame_51
 	FIOMAN_SYS_FIOD		*p_sys_fiod;	/* For access to System info */
 	int i, count;
 	unsigned long flags;
-/* TEG DEL */
-/*printk( KERN_ALERT "UPDATING Frame 51\n" );*/
-/* TEG DEL */
 
 	/* Copy input filter values */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_tx_frame->fioman_context;
@@ -553,50 +613,6 @@ fioman_tx_frame_51
 }
 
 /*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 52 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_52
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 52 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_52_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_52_init, sizeof( frame_52_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_52;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_52] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_52] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
 
 /*****************************************************************************/
 /*
@@ -610,56 +626,10 @@ fioman_tx_frame_52
 	FIOMSG_TX_FRAME		*p_tx_frame		/* Frame about to be sent */
 )
 {
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 52\n" );*/
-/* TEG DEL */
 }
 
 /*****************************************************************************/
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 53 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-void *
-fioman_ready_frame_53
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 53 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_53_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_53_init, sizeof( frame_53_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_53;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_53] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_53] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
 
 /*****************************************************************************/
 /*
@@ -673,56 +643,10 @@ fioman_tx_frame_53
 	FIOMSG_TX_FRAME		*p_tx_frame		/* Frame about to be sent */
 )
 {
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 53\n" );*/
-/* TEG DEL */
 }
 
 /*****************************************************************************/
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 54 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-void *
-fioman_ready_frame_54
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 54 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_54_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_54_init, sizeof( frame_54_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_54;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_54] == -1)
-                        p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_54] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
 
 /*****************************************************************************/
 /*
@@ -737,64 +661,9 @@ fioman_tx_frame_54
 )
 {
   FIOMAN_SYS_FIOD		*p_sys_fiod;	/* For access to System info */
-/* TEG DEL */
-pr_debug( "UPDATING Frame 54\n" );
-/* TEG DEL */
   /* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_tx_frame->fioman_context;
   FIOMSG_PAYLOAD(p_tx_frame)->frame_info[0] = p_sys_fiod->input_transition_block;
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 55 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_55
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-	u16	tx_len = FIOMAN_FRAME_NO_55_SIZE;
-	FIO_DEVICE_TYPE	device_type = p_sys_fiod->fiod.fiod;
-
-	/* Default is 2070-2A, exceptions follow */
-	if ((device_type == FIOTS1) || (device_type == FIOTS2))
-		/* 2070-8 or 2070-2N */
-		tx_len = FIOMAN_FRAME_NO_55_SIZE + 10;
-
-	/* kalloc the actual frame 55 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1 + tx_len,
-		GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_55_init, sizeof( frame_55_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_55;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		p_tx->len = tx_len;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_55] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_55] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
 }
 
 /*****************************************************************************/
@@ -814,9 +683,8 @@ fioman_tx_frame_55
 	FIOMAN_SYS_FIOD		*p_sys_fiod;	/* For access to System info */
 	int i, count;
 	unsigned long	flags;
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 55:\n" );*/
-/* copy output data and ctrl bitmaps to outgoing frame, translate mapping */
+
+	/* copy output data and ctrl bitmaps to outgoing frame, translate mapping */
 
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_tx_frame->fioman_context;
@@ -886,98 +754,12 @@ fioman_tx_frame_55
 
 /*****************************************************************************/
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 60 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_60
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 60 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_60_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_60_init, sizeof( frame_60_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_60;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_60] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_60] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready request frame 61 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_61
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 61 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1	+ FIOMAN_FRAME_NO_61_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_61_init, sizeof( frame_61_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 15;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_61;
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_61] == -1)
-			p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_61] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
 
 /*****************************************************************************/
 /*
 This function is called when a frame 61 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_61
 (
@@ -990,9 +772,7 @@ fioman_tx_frame_61
 	FIO_DEVICE_TYPE		fiod;
 	int ii, output;
 	unsigned long flags;
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 61\n" );*/
-/* TEG DEL */
+
 	/* Fill in payload with channel status */
 	memset(FIOMSG_PAYLOAD(p_tx_frame)->frame_info, 0, (FIOMAN_FRAME_NO_61_SIZE-3));
 	list_for_each_safe( p_sys_elem, p_next, &fioman_fiod_list )
@@ -1035,57 +815,12 @@ fioman_tx_frame_61
 
 }
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 62 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_62
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 62 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1 + FIOMAN_FRAME_NO_62_SIZE,
-		GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_62_init, sizeof( frame_62_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 15;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_62;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_62] == -1)
-			p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_62] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
 
 /*****************************************************************************/
 /*
 This function is called when a frame 62 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_62
 (
@@ -1110,56 +845,12 @@ fioman_tx_frame_62
 	spin_unlock_irqrestore(&p_sys_fiod->lock, flags);
 }
 
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 66 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_66
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 66 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-											+ FIOMAN_FRAME_NO_66_SIZE,
-											GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_66_init, sizeof( frame_66_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = FIOMSG_ADDR_ALL;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_66;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_66] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_66] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
 
 /*****************************************************************************/
 /*
 This function is called when a frame 66 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_66
 (
@@ -1168,9 +859,7 @@ fioman_tx_frame_66
 {
   struct TIMESTRUCT ts;
 	struct tm tm = {0};
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 66\n" );*/
-/* TEG DEL */
+
 	/* fill in payload with date/time */
   TIME_GET_TS(ts);
   TIME_TO_TM(ts, tm);
@@ -1183,53 +872,12 @@ fioman_tx_frame_66
 	FIOMSG_PAYLOAD( p_tx_frame )->frame_info[6] = TIME_GET_TENTHS(ts); /* tenths */
 }
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 67 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_67
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 67 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1	+ FIOMAN_FRAME_NO_67_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_67_init, sizeof( frame_67_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 15;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_67;
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_67] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_67] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
 
 /*****************************************************************************/
 /*
 This function is called when a frame 67 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_67
 (
@@ -1241,9 +889,7 @@ fioman_tx_frame_67
 	FIOMAN_SYS_FIOD		*p_sys_fiod;	/* FIOD of destined frame */
 	int ii, output;
 	unsigned long flags;
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 67\n" );*/
-/* TEG DEL */
+
 	/* Fill in payload with channel status */
 	memset(FIOMSG_PAYLOAD(p_tx_frame)->frame_info, 0, (FIOMAN_FRAME_NO_67_SIZE-3));
 	list_for_each_safe( p_sys_elem, p_next, &fioman_fiod_list )
@@ -1316,98 +962,13 @@ fioman_tx_frame_67
 
 }
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 80 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
 
-void *
-fioman_ready_frame_80
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 80 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_80_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_80_init, sizeof( frame_80_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_80;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_80] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_80] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready request frame 81 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_81
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 61 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1	+ FIOMAN_FRAME_NO_81_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_61_init, sizeof( frame_81_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 15;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_81;
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_81] == -1)
-			p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_81] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
 
 /*****************************************************************************/
 /*
 This function is called when a frame 81 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_81
 (
@@ -1420,9 +981,7 @@ fioman_tx_frame_81
 	FIO_DEVICE_TYPE		fiod;
 	int ii, output;
 	unsigned long flags;
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 81\n" );*/
-/* TEG DEL */
+
 	/* Fill in payload with channel status */
 	memset(FIOMSG_PAYLOAD(p_tx_frame)->frame_info, 0, (FIOMAN_FRAME_NO_81_SIZE-3));
 	list_for_each_safe( p_sys_elem, p_next, &fioman_fiod_list )
@@ -1467,57 +1026,12 @@ fioman_tx_frame_81
 
 /*****************************************************************************/
 
-/*****************************************************************************/
-/*
-This function is used to ready request frame 82 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_82
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 82 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-			+ FIOMAN_FRAME_NO_82_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_82_init, sizeof( frame_82_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = device_to_addr(p_sys_fiod->fiod.fiod);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_82;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_82] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_82] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
 
 /*****************************************************************************/
 /*
 This function is called when a frame 82 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_82
 (
@@ -1528,54 +1042,11 @@ fioman_tx_frame_82
 }
 
 /*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready request frame 83 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_83
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 83 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1	+ FIOMAN_FRAME_NO_83_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_83_init, sizeof( frame_83_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 15;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_83;
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = FIOMSG_CURRENT_TIME;		/* Set when to send frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_83] == -1)
-			p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_83] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
 /*****************************************************************************/
 /*
 This function is called when a frame 83 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_83
 (
@@ -1588,9 +1059,7 @@ fioman_tx_frame_83
 	FIO_DEVICE_TYPE		fiod;
 	int ii, output;
 	unsigned long flags;
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 83\n" );*/
-/* TEG DEL */
+
 	/* Fill in payload with channel status */
 	memset(FIOMSG_PAYLOAD(p_tx_frame)->frame_info, 0, (FIOMAN_FRAME_NO_83_SIZE-3));
 	list_for_each_safe( p_sys_elem, p_next, &fioman_fiod_list )
@@ -1634,58 +1103,12 @@ fioman_tx_frame_83
 }
 
 /*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready broadcast frame 9 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_9
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 9 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-                                        + FIOMAN_FRAME_NO_9_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_9_init, sizeof( frame_9_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = FIOMSG_ADDR_ALL;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_9;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true); /* Set when to send first frame */
-		pr_debug("frame %d ready(%lu), when=%lu\n", FIOMAN_FRAME_NO_9, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-		p_tx->fiod = p_sys_fiod->fiod;
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_9] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_9] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
 
 /*****************************************************************************/
 /*
 This function is called when a frame 9 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_9
 (
@@ -1699,9 +1122,6 @@ fioman_tx_frame_9
 	FIOMAN_SYS_FIOD		*p_sys_fiod;	/* Device ptr */
 	FIO_DEVICE_TYPE		fiod;
 
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 9\n" );*/
-/* TEG DEL */
 	/* fill in payload date/time fields */
   TIME_GET_TS(ts);
   TIME_TO_TM(ts, tm);
@@ -1736,54 +1156,9 @@ fioman_tx_frame_9
 
 /*****************************************************************************/
 /*
-This function is used to ready request frame 0 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_0
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1 + FIOMAN_FRAME_NO_0_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_0_init, sizeof( frame_0_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 16;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_0;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%lu), when=%lu\n", FIOMAN_FRAME_NO_0, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_0] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_0] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*
 This function is called when a frame 0 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_0
 (
@@ -1796,9 +1171,7 @@ fioman_tx_frame_0
 	//FIO_DEVICE_TYPE		fiod;
 	int ii, output;
 	unsigned long flags;
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 0\n" );*/
-/* TEG DEL */
+
 	/* Fill in payload with channel status */
 	memset(FIOMSG_PAYLOAD(p_tx_frame)->frame_info, 0, (FIOMAN_FRAME_NO_0_SIZE-3));
 	list_for_each_safe( p_sys_elem, p_next, &fioman_fiod_list )
@@ -1879,152 +1252,12 @@ fioman_tx_frame_0
 }
 
 /*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 1 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_1
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 1 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_1_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_1_init, sizeof( frame_1_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 16;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_1;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%lu), when=%lu\n", FIOMAN_FRAME_NO_1, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_1] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_1] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 3 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_3
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 1 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_3_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_3_init, sizeof( frame_3_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 16;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_3;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		/* add window offset according to spec */
-		p_tx->when = FIOMSG_TIME_ADD( p_tx->when, (FIOMSG_CLOCKS_PER_SEC / fiomsg_get_hertz(FIO_HZ_10)) );
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%lu), when=%lu\n", FIOMAN_FRAME_NO_3, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_3] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_3] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready request frame 10/11 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_10_11
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	int frame_no
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_10_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_10_11_init, sizeof( frame_10_11_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = (frame_no == FIOMAN_FRAME_NO_10)?0:1;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = frame_no;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%lu), when=%lu\n", frame_no, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[frame_no] == -1)
-		p_sys_fiod->frame_frequency_table[frame_no] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
 
 /*****************************************************************************/
 /*
 This function is called when a frame 10/11 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_10_11
 (
@@ -2094,7 +1327,6 @@ fioman_tx_frame_10_11
 	p_sys_fiod->watchdog_trigger_condition = false;
 #endif
 
-	/* TEG DEL */
 	/*if ((p_sys_fiod->outputs_plus[0]|p_sys_fiod->outputs_plus[1]|p_sys_fiod->outputs_plus[2]) != 0xff)
 		pr_debug( "UPDATING Frame 10/11: %x %x %x %x %x %x\n",
 			p_tx_frame->frame[3], p_tx_frame->frame[4], p_tx_frame->frame[5],
@@ -2106,56 +1338,9 @@ fioman_tx_frame_10_11
 /*****************************************************************************/
 /*****************************************************************************/
 /*
-This function is used to ready request frame 12/13 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_12_13
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	int frame_no
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_12_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_12_13_init, sizeof( frame_12_13_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = (frame_no == FIOMAN_FRAME_NO_12)?2:3;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = frame_no;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%lu), when=%lu\n", frame_no, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[frame_no] == -1)
-		p_sys_fiod->frame_frequency_table[frame_no] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*
 This function is called when a frame 12/13 is to be TX'ed.
 */
 /*****************************************************************************/
-
 void
 fioman_tx_frame_12_13
 (
@@ -2204,7 +1389,6 @@ fioman_tx_frame_12_13
 #endif
 
 	spin_unlock_irqrestore(&p_sys_fiod->lock, flags);
-	/* TEG DEL */
 	/*pr_debug("UPDATING Frame 10/11: %x %x %x %x %x %x\n",
 			p_tx_frame->frame[3], p_tx_frame->frame[4], p_tx_frame->frame[5],
 			p_tx_frame->frame[6], p_tx_frame->frame[7], p_tx_frame->frame[8] );*/
@@ -2212,140 +1396,6 @@ fioman_tx_frame_12_13
 }
 
 /*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready broadcast frame 18 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_18
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 18 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_18_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_18_init, sizeof( frame_18_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = FIOMSG_ADDR_ALL;
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = FIOMAN_FRAME_NO_18;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		pr_debug("frame %d ready(%lu), when=%lu\n", FIOMAN_FRAME_NO_18, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_18] == -1)
-		p_sys_fiod->frame_frequency_table[FIOMAN_FRAME_NO_18] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*
-This function is used to ready request frame 20 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_20_23
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	u8 frame_no
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 20 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kmalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_20_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_20_23_init, sizeof( frame_20_23_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 8 + (frame_no - FIOMAN_FRAME_NO_20);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = frame_no;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%lu), when=%lu\n", frame_no, FIOMSG_TIME_TO_NSECS(FIOMSG_CURRENT_TIME),
-				FIOMSG_TIME_TO_NSECS(p_tx->when));
-                if (p_sys_fiod->frame_frequency_table[frame_no] == -1)
-		p_sys_fiod->frame_frequency_table[frame_no] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
-
-/*****************************************************************************/
-/*
-This function is used to ready request frame 24 to be placed into the
-request frame queue for transmission, for one port
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_24_27
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	u8 frame_no
-)
-{
-	FIOMSG_TX_FRAME	*p_tx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 24 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_TX_FRAME */
-	if ( ( p_tx = (FIOMSG_TX_FRAME *)kzalloc( sizeof( FIOMSG_TX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_24_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		memcpy( p_tx, &frame_24_27_init, sizeof( frame_24_27_init ) );
-		FIOMSG_PAYLOAD( p_tx )->frame_addr = 8 + (frame_no - FIOMAN_FRAME_NO_24);
-		FIOMSG_PAYLOAD( p_tx )->frame_ctrl = 0x83;
-		FIOMSG_PAYLOAD( p_tx )->frame_no = frame_no;
-
-		INIT_LIST_HEAD( &p_tx->elem );
-		p_tx->when = fiomsg_tx_frame_when(p_tx->cur_freq, true);	/* Set when to send first frame */
-		p_tx->fioman_context = (void *)p_sys_fiod;
-		p_tx->fiod = p_sys_fiod->fiod;
-		pr_debug("frame %d ready(%llu), when=%llu\n", frame_no, FIOMSG_CURRENT_TIME,
-				p_tx->when);
-                if (p_sys_fiod->frame_frequency_table[frame_no] == -1)
-                        p_sys_fiod->frame_frequency_table[frame_no] = p_tx->cur_freq;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_tx );
-}
 
 /*****************************************************************************/
 /*
@@ -2366,7 +1416,7 @@ void fioman_rx_frame_init(FIOMAN_SYS_FIOD *p_sys_fiod, FIOMSG_RX_FRAME *p_rx_fra
 
 /*****************************************************************************/
 /*
-This function is used to ready response frame 138/139 to be placed into the
+This function is used to ready a generic response frame to be placed into the
 response frame list for this fiod for this port.
 */
 /*****************************************************************************/
@@ -2401,756 +1451,8 @@ fioman_ready_generic_rx_frame
 }
 
 /*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 138/139 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
 
-void *
-fioman_ready_frame_138_141
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	u8 frame_no
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
 
-	/* kalloc the actual frame 138/139/140/141 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_138_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = frame_no;
-		p_rx->rx_func = &fioman_rx_frame_138_141;
-		p_rx->len = FIOMAN_FRAME_NO_138_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 148/151 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_148_151
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	u8 frame_no
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 148/149/150/151 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		  + FIOMAN_FRAME_NO_148_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = frame_no;
-		p_rx->rx_func = &fioman_rx_frame_148_151;
-		p_rx->len = FIOMAN_FRAME_NO_148_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 152/155 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_152_155
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod,		/* FIOD of destined frame */
-	u8 frame_no
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 152/153/154/155 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		  + FIOMAN_FRAME_NO_152_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = frame_no;
-		p_rx->len = FIOMAN_FRAME_NO_152_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 177 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_177
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 177 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_177_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_177;
-		p_rx->rx_func = &fioman_rx_frame_177;
-		p_rx->len = FIOMAN_FRAME_NO_177_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 179 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_179
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 179 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_179_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_179;
-		p_rx->rx_func = &fioman_rx_frame_179;
-		p_rx->len = FIOMAN_FRAME_NO_179_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 180 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_180
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-	u16	rx_len = FIOMAN_FRAME_NO_180_SIZE;
-
-	if ((p_sys_fiod->fiod.fiod == FIOTS1) || (p_sys_fiod->fiod.fiod == FIOTS2))
-		/* 2070-8 or 2070-2N */
-		rx_len = FIOMAN_FRAME_NO_180_SIZE + 7;	/* 2070-8 or 2070-2N */
-
-	/* kalloc the actual frame 180 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ rx_len, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_180;
-		p_rx->rx_func = &fioman_rx_frame_180;
-		p_rx->len = rx_len;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 181 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_181
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-	u16	rx_len = FIOMAN_FRAME_NO_181_SIZE;
-
-	if ((p_sys_fiod->fiod.fiod == FIOTS1) || (p_sys_fiod->fiod.fiod == FIOTS2))
-		/* 2070-8 or 2070-2N */
-		rx_len = FIOMAN_FRAME_NO_181_SIZE + 7;	/* 2070-8 or 2070-2N */
-
-	/* kalloc the actual frame 181 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1 + rx_len, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_181;
-		p_rx->rx_func = &fioman_rx_frame_181;
-		p_rx->len = rx_len;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 182 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_182
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 182 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1 + FIOMAN_FRAME_NO_182_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_182;
-		p_rx->rx_func = &fioman_rx_frame_182;
-		p_rx->len = FIOMAN_FRAME_NO_182_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 183 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_183
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 183 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_183_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_183;
-		p_rx->rx_func = &fioman_rx_frame_183;
-		p_rx->len = FIOMAN_FRAME_NO_183_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 188 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_188
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 188 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_188_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_188;
-		p_rx->rx_func = &fioman_rx_frame_188;
-		p_rx->len = FIOMAN_FRAME_NO_188_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 189 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_189
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 189 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_189_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_189;
-		p_rx->rx_func = &fioman_rx_frame_189;
-		p_rx->len = FIOMAN_FRAME_NO_189_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 208 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_208
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 208 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_208_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_208;
-		p_rx->len = FIOMAN_FRAME_NO_208_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 209 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_209
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 209 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_209_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_209;
-		p_rx->rx_func = &fioman_rx_frame_209;
-		p_rx->len = FIOMAN_FRAME_NO_209_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 210 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_210
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 208 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_210_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_210;
-		p_rx->len = FIOMAN_FRAME_NO_210_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 211 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_211
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 211 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_211_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_211;
-		p_rx->rx_func = &fioman_rx_frame_211;
-		p_rx->len = FIOMAN_FRAME_NO_211_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 190 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_190
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 190 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_190_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_190;
-		p_rx->len = FIOMAN_FRAME_NO_190_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 195 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_195
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 195 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_195_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_195;
-		p_rx->rx_func = &fioman_rx_frame_195;
-		p_rx->len = FIOMAN_FRAME_NO_195_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 128 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_128
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 128 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_128_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_128;
-		p_rx->len = FIOMAN_FRAME_NO_128_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-/*****************************************************************************/
-/*
-This function is used to ready response frame 129 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_129
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 129 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_129_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_129;
-		p_rx->rx_func = &fioman_rx_frame_129;
-		p_rx->len = FIOMAN_FRAME_NO_129_SIZE;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
-
-/*****************************************************************************/
-/*
-This function is used to ready response frame 131 to be placed into the
-response frame list for this fiod for this port.
-*/
-/*****************************************************************************/
-
-void *
-fioman_ready_frame_131
-(
-	FIOMAN_SYS_FIOD	*p_sys_fiod		/* FIOD of destined frame */
-)
-{
-	FIOMSG_RX_FRAME	*p_rx;		/* Ptr of frame buffer */
-
-	/* kalloc the actual frame 131 for this port */
-	/* -1 is for the one byte of frame payload defined in FIOMSG_RX_FRAME */
-	if ( ( p_rx = (FIOMSG_RX_FRAME *)kzalloc( sizeof( FIOMSG_RX_FRAME ) - 1
-		+ FIOMAN_FRAME_NO_131_SIZE, GFP_KERNEL ) ) )
-	{
-		/* kmalloc succeeded, therefore init buffer */
-		fioman_rx_frame_init(p_sys_fiod, p_rx);
-		FIOMSG_PAYLOAD( p_rx )->frame_no = FIOMAN_FRAME_NO_131;
-		p_rx->rx_func = &fioman_rx_frame_131;
-		p_rx->len = FIOMAN_FRAME_NO_131_SIZE;
-		p_rx->info.frequency = FIO_HZ_1;
-	}
-	else
-	{
-		/* Could not kalloc */
-		return ( ERR_PTR( -ENOMEM ) );
-	}
-
-	/* Return what we prepared */
-	return ( (void *)p_rx );
-}
-
-/*****************************************************************************/
 /*****************************************************************************/
 /*
 This function is called when a frame 129 is RX'ed.
@@ -3168,9 +1470,7 @@ fioman_rx_frame_129
 	/* Get access to system info */
 	/*p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;*/
 
-/* TEG DEL */
 /*pr_debug( "UPDATING Frame 129\n" );*/
-/* TEG DEL */
 }
 
 /*****************************************************************************/
@@ -3191,9 +1491,7 @@ fioman_rx_frame_131
 	/* Get access to system info */
 	/*p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;*/
 
-/* TEG DEL */
 /*pr_debug( "UPDATING Frame 131\n" );*/
-/* TEG DEL */
 }
 
 /*****************************************************************************/
@@ -3216,9 +1514,7 @@ fioman_rx_frame_138_141
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;
 
-/* TEG DEL */
 /*pr_debug( "UPDATING Frame 138/139/140/141\n" );*/
-/* TEG DEL */
 
 	/* Save data into FIOD System buffers */
 	spin_lock_irqsave(&p_sys_fiod->lock, flags);
@@ -3233,11 +1529,11 @@ fioman_rx_frame_138_141
 				FIOMSG_PAYLOAD(p_rx_frame)->frame_info[2],
 				FIOMSG_PAYLOAD(p_rx_frame)->frame_info[3],
 				FIOMSG_PAYLOAD(p_rx_frame)->frame_info[4]);*/
-/* TEG DEL */
+/*  */
 /* Set BIT 100 for testing */
 /*(void)memset( p_sys_fiod->inputs_raw, 0, sizeof( p_sys_fiod->inputs_raw ) );
 FIO_BIT_SET( p_sys_fiod->inputs_raw, 100 );*/
-/* TEG DEL */
+
 }
 
 /*****************************************************************************/
@@ -3305,10 +1601,10 @@ void fioman_rx_frame_148_151(FIOMSG_RX_FRAME *p_rx_frame /* Frame received */
     }
   }
   spin_unlock_irqrestore(&p_sys_fiod->lock, flags);
-  /* TEG DEL */
+  
   /*pr_debug("UPDATING Frame 148/151: %x %x\n",
           p_sys_fiod->inputs_raw[0], p_sys_fiod->inputs_raw[1] );*/
-  /* TEG DEL */
+  
 }
 
 /*****************************************************************************/
@@ -3330,9 +1626,9 @@ fioman_rx_frame_177
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;
 
-/* TEG DEL */
+
 /*pr_debug( "UPDATING Frame 177\n" );*/
-/* TEG DEL */
+
 
 	/* Save data into FIOD System buffers */
 	spin_lock_irqsave(&p_sys_fiod->lock, flags);
@@ -3346,10 +1642,14 @@ pr_debug("fioman_rx_frame_177: status=%x\n", p_sys_fiod->status);
 	if (p_sys_fiod->status & 0xc1) {/* P, E or W bits */
 		p_sys_fiod->status_reset = p_sys_fiod->status & 0xc1;
 		/* schedule frame 51 to reconfigure input point filters */
-    /* and reconfigure input transition monitoring */
-    p_sys_fiod->inputs_configured = false;
-    fiomsg_tx_add_frame(FIOMSG_P_PORT(p_sys_fiod->fiod.port), fioman_ready_frame_51(p_sys_fiod));
-    fiomsg_rx_add_frame(FIOMSG_P_PORT(p_sys_fiod->fiod.port), fioman_ready_frame_179(p_sys_fiod));
+    	/* and reconfigure input transition monitoring */
+    	p_sys_fiod->inputs_configured = false;
+    	fiomsg_tx_add_frame(
+			FIOMSG_P_PORT(p_sys_fiod->fiod.port),
+			fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_51, &frame_51_init));
+    	fiomsg_rx_add_frame(
+			FIOMSG_P_PORT(p_sys_fiod->fiod.port),
+			fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_179, &frame_179_init));
 	} else
 		p_sys_fiod->status_reset = 0;
 
@@ -3376,9 +1676,9 @@ fioman_rx_frame_179
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;
 
-/* TEG DEL */
-/*printk( KERN_ALERT "UPDATING Frame 179\n" );*/
-/* TEG DEL */
+
+/*pr_debug( "UPDATING Frame 179\n" );*/
+
 	status = FIOMSG_PAYLOAD(p_rx_frame)->frame_info[0]; /* status bits */
 	/* If status indicates error, maybe reset all filters to default? */
   if (status == 0) {
@@ -3413,9 +1713,6 @@ fioman_rx_frame_180
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;
 
-/* TEG DEL */
-/*pr_debug( "UPDATING Frame 180\n" );*/
-/* TEG DEL */
 	pr_debug("fioman_rx_frame_180: reading %d input bytes\n",p_rx_frame->len-7);
 
 	/* Save data into FIOD System buffers */
@@ -3425,11 +1722,6 @@ fioman_rx_frame_180
 	}
 	spin_unlock_irqrestore(&p_sys_fiod->lock, flags);
 
-/* TEG DEL */
-/* Set BIT 100 for testing */
-/*(void)memset( p_sys_fiod->inputs_raw, 0, sizeof( p_sys_fiod->inputs_raw ) );
-FIO_BIT_SET( p_sys_fiod->inputs_raw, 100 );*/
-/* TEG DEL */
 }
 
 /*****************************************************************************/
@@ -3453,9 +1745,7 @@ fioman_rx_frame_181
 	/* Get access to system info */
 	p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;
 
-/* TEG DEL */
 /*pr_debug( "UPDATING Frame 181\n" );*/
-/* TEG DEL */
 
 	/* Save data into FIOD System buffers */
 	spin_lock_irqsave(&p_sys_fiod->lock, flags);
@@ -3464,11 +1754,6 @@ fioman_rx_frame_181
 	}
 	spin_unlock_irqrestore(&p_sys_fiod->lock, flags);
 
-/* TEG DEL */
-/* Set BIT 100 for testing */
-/*(void)memset( p_sys_fiod->inputs_raw, 0, sizeof( p_sys_fiod->inputs_raw ) );
-FIO_BIT_SET( p_sys_fiod->inputs_raw, 100 );*/
-/* TEG DEL */
 }
 
 /*****************************************************************************/
@@ -3541,9 +1826,7 @@ fioman_rx_frame_182
   p_sys_fiod->input_transition_block++;
 	spin_unlock_irqrestore(&p_sys_fiod->lock, flags);
 
-/* TEG DEL */
 pr_debug( "UPDATING Frame 182: block %d, %d entries\n", block, count );
-/* TEG DEL */
 
 }
 
@@ -3566,10 +1849,7 @@ fioman_rx_frame_183
 	/* Get access to system info */
 	/*p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;*/
 	
-/* TEG DEL */
 /*pr_debug( "UPDATING Frame 183\n" );*/
-/* handle status bits from response frame */
-/* TEG DEL */
 }
 
 /*****************************************************************************/
@@ -3590,10 +1870,7 @@ fioman_rx_frame_188
 	/* Get access to system info */
 	/*p_sys_fiod = (FIOMAN_SYS_FIOD *)p_rx_frame->fioman_context;*/
 	
-/* TEG DEL */
 /*pr_debug( "UPDATING Frame 188\n" );*/
-/* handle status bits from response frame */
-/* TEG DEL */
 }
 
 /*****************************************************************************/

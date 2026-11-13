@@ -253,6 +253,7 @@ int fiomsg_port_comm_status( FIO_PORT );
 int fiomsg_port_enable( FIOMSG_PORT* );
 void fiomsg_tx_add_frame( FIOMSG_PORT*,	FIOMSG_TX_FRAME*);
 void fiomsg_rx_add_frame( FIOMSG_PORT*, FIOMSG_RX_FRAME*);
+FIOMSG_TIME fiomsg_tx_frame_when( FIO_HZ, bool align );
 int fiomsg_port_start( FIOMSG_PORT* );
 void fiomsg_port_stop( FIOMSG_PORT* );
 void fiomsg_port_close( FIOMSG_PORT* );

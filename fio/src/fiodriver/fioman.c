@@ -448,54 +448,54 @@ fioman_add_frame
 
         switch (p_sys_fiod->fiod.fiod) {
         case FIOCMU:
-	/* ITS CMU */
-	{
+		/* ITS CMU */
+		{
                 switch (frame_no) {
                 case 62:
                 {
-                        txframe = fioman_ready_frame_62( p_sys_fiod );
-                        rxframe = fioman_ready_frame_190( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_62, &frame_62_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_190, &frame_190_init);
                         break;
                 }
                 case 66:
                 {
-                        txframe = fioman_ready_frame_66( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_66, &frame_66_init);
                         break;
                 }
                 case 67:
                 {
-                        txframe = fioman_ready_frame_67( p_sys_fiod );
-                        rxframe = fioman_ready_frame_195( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_67, &frame_67_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_195, &frame_190_init);
 			break;
                 }
                 case 61:
                 {
-                        txframe = fioman_ready_frame_61( p_sys_fiod );
-                        rxframe = fioman_ready_frame_189( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_61, &frame_61_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_189, &frame_189_init);
 			break;
                 }
                 case 80:
                 {
-                        txframe = fioman_ready_frame_80( p_sys_fiod );
-                        rxframe = fioman_ready_frame_208( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_80, &frame_80_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_208, &frame_208_init);
 			break;
                 }
                 case 81:
                 {
-                        txframe = fioman_ready_frame_81( p_sys_fiod );
-                        rxframe = fioman_ready_frame_209( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_81, &frame_81_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_209, &frame_209_init);
 			break;
                 }
                 case 82:
                 {
-                        txframe = fioman_ready_frame_82( p_sys_fiod );
-                        rxframe = fioman_ready_frame_210( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_82, &frame_82_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_210, &frame_210_init);
 			break;
                 }
                 case 83:
                 {
-                        txframe = fioman_ready_frame_83( p_sys_fiod );
-                        rxframe = fioman_ready_frame_211( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_83, &frame_83_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_211, &frame_211_init);
 			break;
                 }
                 case 65: default:
@@ -509,14 +509,14 @@ fioman_add_frame
                 switch (frame_no) {
                 case 0:
                 {
-                        txframe = fioman_ready_frame_0( p_sys_fiod );
-                        rxframe = fioman_ready_frame_128( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_0, &frame_0_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_128, &frame_128_init);
                         break;
                 }
                 case 1:
                 {
-                        txframe = fioman_ready_frame_1( p_sys_fiod );
-                        rxframe = fioman_ready_frame_129( p_sys_fiod );
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_1, &frame_1_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_129, &frame_129_init);
                         break;
                 }
                 case 3: default:
@@ -529,12 +529,12 @@ fioman_add_frame
         /* NEMA DR BIU */
         {
                 if (frame_no >= FIOMAN_FRAME_NO_20 && frame_no <= FIOMAN_FRAME_NO_23) {
-                        txframe = fioman_ready_frame_20_23(p_sys_fiod, frame_no);
-                        rxframe = fioman_ready_frame_148_151(p_sys_fiod, frame_no + 128);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, frame_no, &frame_20_23_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, frame_no + 128, &frame_148_151_init);
                 } else if (frame_no >= FIOMAN_FRAME_NO_23 && frame_no <= FIOMAN_FRAME_NO_27) {
-                        txframe = fioman_ready_frame_24_27(p_sys_fiod, frame_no);
-                        rxframe = fioman_ready_frame_152_155(p_sys_fiod, frame_no + 128);
-		}
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, frame_no, &frame_24_27_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, frame_no + 128, &frame_152_155_init);
+				}
                 break;
         }
         case FIOTF1:case FIOTF2:case FIOTF3:case FIOTF4:
@@ -542,12 +542,12 @@ fioman_add_frame
         /* NEMA TF BIU */
         {
                 if (frame_no >= FIOMAN_FRAME_NO_10 && frame_no <= FIOMAN_FRAME_NO_11) {
-                        txframe = fioman_ready_frame_10_11(p_sys_fiod, frame_no);
-                        rxframe = fioman_ready_frame_138_141(p_sys_fiod, frame_no + 128);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, frame_no, &frame_10_11_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, frame_no + 128, &frame_138_141_init);
                 }
                 if (frame_no >= FIOMAN_FRAME_NO_12 && frame_no <= FIOMAN_FRAME_NO_13) {
-                        txframe = fioman_ready_frame_12_13(p_sys_fiod, frame_no);
-                        rxframe = fioman_ready_frame_138_141(p_sys_fiod, frame_no + 128);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, frame_no, &frame_12_13_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, frame_no + 128, &frame_138_141_init);
                 }
                 break;
         }
@@ -560,51 +560,59 @@ fioman_add_frame
                 switch (frame_no) {
                 case 49:
                 {
-                        txframe = fioman_ready_frame_49(p_sys_fiod);
-                        rxframe = fioman_ready_frame_177(p_sys_fiod);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_49, &frame_49_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_177, &frame_177_init);
                         break;
                 }
                 case 51:
                 {
-                        txframe = fioman_ready_frame_51(p_sys_fiod);
-                        rxframe = fioman_ready_frame_179(p_sys_fiod);
+						if ((p_sys_fiod->fiod.fiod == FIOTS1) || (p_sys_fiod->fiod.fiod == FIOTS2)) {
+							txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_51, &frame_51_ext_init);
+						} else {
+							txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_51, &frame_51_init);
+						}
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_179, &frame_179_init);
                         break;
                 }
                 case 52:
                 {
-                        txframe = fioman_ready_frame_52(p_sys_fiod);
-                        rxframe = fioman_ready_frame_180(p_sys_fiod);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_52, &frame_52_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_180, &frame_180_init);
                         break;
                 }
                 case 53:
                 {
-                        txframe = fioman_ready_frame_53(p_sys_fiod);
-                        rxframe = fioman_ready_frame_181(p_sys_fiod);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_53, &frame_53_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_181, &frame_181_init);
                         break;
                 }
                 case 54:
                 {
-                        txframe = fioman_ready_frame_54(p_sys_fiod);
-                        rxframe = fioman_ready_frame_182(p_sys_fiod);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_54, &frame_54_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_182, &frame_182_init);
                         break;
                 }
                 case 55:
                 {
-                        txframe = fioman_ready_frame_55(p_sys_fiod);
-                        rxframe = fioman_ready_frame_183(p_sys_fiod);
+						if ((p_sys_fiod->fiod.fiod == FIOTS1) || (p_sys_fiod->fiod.fiod == FIOTS2)) {
+                        	txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_55, &frame_55_ext_init);
+						} else {
+                        	txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_55, &frame_55_init);
+						}
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_183, &frame_183_init);
                         break;
                 }
                 case 60: 
                 {
-                        txframe = fioman_ready_frame_60(p_sys_fiod);
-                        rxframe = fioman_ready_frame_188(p_sys_fiod);
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_60, &frame_60_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_188, &frame_188_init);
                         break;
                 }
                 case 80:
                 {
-                        txframe = fioman_ready_frame_80( p_sys_fiod );
-                        rxframe = fioman_ready_frame_208( p_sys_fiod );
-			break;
+                        txframe = fioman_ready_tx_frame(p_sys_fiod, FIOMAN_FRAME_NO_80, &frame_80_init);
+                        rxframe = fioman_ready_rx_frame(p_sys_fiod, FIOMAN_FRAME_NO_208, &frame_208_init);
+						break;
                 }
                 default:
                         break;
@@ -720,7 +728,7 @@ fioman_add_def_port_frames
 			void	*frame_66;	/* Pointer for alloc'ed frame 66 */
 
 			/* Ready frame 66 for this port */
-			frame_66 = fioman_ready_frame_66( p_fiod );
+			frame_66 = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_66, &frame_66_init );
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -746,7 +754,7 @@ fioman_add_def_port_frames
 			void	*tx_frame;	/* Pointer for alloc'ed frame 9 */
 
 			/* Ready frame 9 for this port */
-			tx_frame = fioman_ready_frame_9( p_fiod );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_9, &frame_9_init );
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -760,7 +768,7 @@ fioman_add_def_port_frames
 			list_add_tail( &((FIOMSG_TX_FRAME *)(tx_frame))->elem, tx_frames );
 
 			/* Add outputs transfer request frame 18 */
-			tx_frame = fioman_ready_frame_18( p_fiod );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_18, &frame_18_init );
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
@@ -806,18 +814,6 @@ fioman_add_def_fiod_frames
 {
 	void	*tx_frame = NULL;	/* Pointer for alloc'ed frame */
 	void	*rx_frame = NULL;	/* Pointer for alloc'ed frame */
-/* TEG - TODO */
-	/* Enable input frames */
-	/* Enable output frames */
-	/* Enable CMU frames */
-	/* Enable MMU frames */
-
-/* TEG - TODO */
-	/* FOR NOW, This code only supports Model 332 cabinets, until */
-	/* Work on other cabinets commences. */
-	/* Therefore, only Model 332 cabinet frames are added by this code */
-	/* A table, needs to be added to figure out what frames need to be */
-	/* added for this port based upon the FIOD that is being accessed */
 
 	switch ( p_fiod->fiod.fiod )
 	{
@@ -826,7 +822,7 @@ fioman_add_def_fiod_frames
 		{
 			/* send load switch drivers frame 67 + short status response frame 195 */
 			/* Ready frame 67 for this port */
-			tx_frame = fioman_ready_frame_67( p_fiod );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_67, &frame_67_init );
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -836,7 +832,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_195( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_195, &frame_195_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
@@ -871,7 +867,7 @@ fioman_add_def_fiod_frames
 		{
 			/* send mmu programming request frame 3 + response frame 131 */
 			/* Ready frame 3 for this port */
-			tx_frame = fioman_ready_frame_3( p_fiod );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_3, &frame_3_init );
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -881,7 +877,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_131( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_131, &frame_131_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
@@ -899,7 +895,7 @@ fioman_add_def_fiod_frames
 				list_add_tail( &((FIOMSG_RX_FRAME *)(rx_frame))->elem, rx_frames );
 			/* send load switch drivers frame 0 + response frame 128 */
 			/* Ready frame 0 for this port */
-			tx_frame = fioman_ready_frame_0( p_fiod );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_0, &frame_0_init);
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -909,7 +905,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_128( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_128, &frame_128_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
@@ -928,7 +924,7 @@ fioman_add_def_fiod_frames
 
 			/* send mmu status request frame 1 + response frame 129 */
 			/* Ready frame 1 for this port */
-			tx_frame = fioman_ready_frame_1( p_fiod );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_1, &frame_1_init);
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -938,7 +934,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_129( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_129, &frame_129_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
@@ -960,13 +956,13 @@ fioman_add_def_fiod_frames
 		case FIODR1:
 		{
 			/* Add Call Data Request Frame 20 */
-			tx_frame = fioman_ready_frame_20_23( p_fiod, FIOMAN_FRAME_NO_20 );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_20, &frame_20_23_init);
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_148_151( p_fiod, FIOMAN_FRAME_NO_148 );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_148, &frame_148_151_init);
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -986,13 +982,13 @@ fioman_add_def_fiod_frames
 		case FIODR2:
 		{
 			/* Add Call Data Request Frame 21 */
-			tx_frame = fioman_ready_frame_20_23( p_fiod, FIOMAN_FRAME_NO_21 );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_21, &frame_20_23_init);
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_148_151( p_fiod, FIOMAN_FRAME_NO_149 );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_149, &frame_148_151_init);
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1013,13 +1009,13 @@ fioman_add_def_fiod_frames
 		case FIODR3:
 		{
 			/* Add Call Data Request Frame 22 */
-			tx_frame = fioman_ready_frame_20_23( p_fiod, FIOMAN_FRAME_NO_22 );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_22, &frame_20_23_init);
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_148_151( p_fiod, FIOMAN_FRAME_NO_150 );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_150, &frame_148_151_init);
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1039,13 +1035,13 @@ fioman_add_def_fiod_frames
 		case FIODR4:
 		{
 			/* Add Call Data Request Frame 23 */
-			tx_frame = fioman_ready_frame_20_23( p_fiod, FIOMAN_FRAME_NO_23 );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_23, &frame_20_23_init);
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_148_151( p_fiod, FIOMAN_FRAME_NO_151 );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_151, &frame_148_151_init);
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1066,13 +1062,13 @@ fioman_add_def_fiod_frames
 		case FIOTF1:
 		{
 			/* send outputs/inputs request frame 10 + response frame 138 */
-			tx_frame = fioman_ready_frame_10_11( p_fiod, FIOMAN_FRAME_NO_10 );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_10, &frame_10_11_init );
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_138_141( p_fiod, FIOMAN_FRAME_NO_138 );
+			rx_frame = fioman_ready_rx_frame( p_fiod, FIOMAN_FRAME_NO_138, &frame_138_141_init );
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1089,13 +1085,13 @@ fioman_add_def_fiod_frames
 		case FIOTF2:
 		{
 			/* send outputs/inputs request frame 11 + response frame 139 */
-			tx_frame = fioman_ready_frame_10_11( p_fiod, FIOMAN_FRAME_NO_11 );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_11, &frame_10_11_init );
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_138_141( p_fiod, FIOMAN_FRAME_NO_139 );
+			rx_frame = fioman_ready_rx_frame( p_fiod, FIOMAN_FRAME_NO_139, &frame_138_141_init );
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1112,13 +1108,13 @@ fioman_add_def_fiod_frames
 		case FIOTF3:
 		{
 			/* send outputs/inputs request frame 12 + response frame 140 */
-			tx_frame = fioman_ready_frame_12_13( p_fiod, FIOMAN_FRAME_NO_12 );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_12, &frame_12_13_init );
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_138_141( p_fiod, FIOMAN_FRAME_NO_140 );
+			rx_frame = fioman_ready_rx_frame( p_fiod, FIOMAN_FRAME_NO_140, &frame_138_141_init );
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1135,13 +1131,13 @@ fioman_add_def_fiod_frames
 		case FIOTF4:
 		{
 			/* send outputs/inputs request frame 13 + response frame 141 */
-			tx_frame = fioman_ready_frame_12_13( p_fiod, FIOMAN_FRAME_NO_13 );
+			tx_frame = fioman_ready_tx_frame( p_fiod, FIOMAN_FRAME_NO_13, &frame_12_13_init );
 			if ( IS_ERR( tx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( tx_frame ) );
 			}
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_138_141( p_fiod, FIOMAN_FRAME_NO_141 );
+			rx_frame = fioman_ready_rx_frame( p_fiod, FIOMAN_FRAME_NO_141, &frame_138_141_init );
 			if ( IS_ERR( rx_frame ) ) {
 				/* Return failure */
 				return ( PTR_ERR( rx_frame ) );
@@ -1170,7 +1166,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready frame 49 for this device */
-			tx_frame = fioman_ready_frame_49( p_fiod );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_49, &frame_49_init);
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -1180,7 +1176,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_177( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_177, &frame_177_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
@@ -1198,7 +1194,11 @@ fioman_add_def_fiod_frames
 				list_add_tail( &((FIOMSG_RX_FRAME *)(rx_frame))->elem, rx_frames );
 
 			/* Ready frame 55 for this device */
-			tx_frame = fioman_ready_frame_55( p_fiod );
+			if ((p_fiod->fiod.fiod == FIOTS1) || (p_fiod->fiod.fiod == FIOTS2)) {
+				tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_55, &frame_55_ext_init);
+			} else {
+				tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_55, &frame_55_init);
+			}
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -1208,7 +1208,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_183( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_183, &frame_183_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
@@ -1232,7 +1232,7 @@ fioman_add_def_fiod_frames
 			}
 			
 			/* Ready frame 53 for this device */
-			tx_frame = fioman_ready_frame_53( p_fiod );
+			tx_frame = fioman_ready_tx_frame(p_fiod, FIOMAN_FRAME_NO_53, &frame_53_init);
 
 			/* Make sure frame was created */
 			/* If not system will fail */
@@ -1242,7 +1242,7 @@ fioman_add_def_fiod_frames
 			}
 
 			/* Ready corresponding response frame */
-			rx_frame = fioman_ready_frame_181( p_fiod );
+			rx_frame = fioman_ready_rx_frame(p_fiod, FIOMAN_FRAME_NO_181, &frame_181_init);
 
 			/* Make sure frame was created */
 			/* If not, user can never access frame */
