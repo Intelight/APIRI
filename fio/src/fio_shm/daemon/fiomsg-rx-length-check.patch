@@ -1,0 +1,37 @@
+--- a/fio/src/fiodriver/fiomsg.h
++++ b/fio/src/fiodriver/fiomsg.h
+@@ -230,6 +230,7 @@
+ 
+ 	bool			resp;			/* Is a response stored here */
+ 	u16			len;			/* Length of Response Frame */
++	u16			cap;			/* Allocated size of frame[]: latched from len on first update */
+ 	u8			frame[1];		/* Actual frame data */
+ };
+ typedef	struct fiomsg_rx_frame	FIOMSG_RX_FRAME;
+--- a/fio/src/fiodriver/fiomsg.c
++++ b/fio/src/fiodriver/fiomsg.c
+@@ -745,6 +745,24 @@
+ 		if ( FIOMSG_PAYLOAD( p_rx_elem )->frame_no == p_rx_pend->frame_no )
+ 		{
+                         notify_info.rx_frame = p_rx_pend->frame_no;
++
++                        /* Never trust the received length.  frame[] was allocated at the size
++                         * the frame definition gave len; len is overwritten by every received
++                         * frame, so remember the allocation (zeroed by kzalloc) the first time
++                         * we get here, while len still holds it.  A frame longer than the
++                         * allocation would overflow the heap in the memcpy below; one shorter
++                         * than the 3-byte header (addr, ctrl, frame_no) would make len - 2
++                         * wrap.  Count either as a receive error. */
++                        if ( p_rx_elem->cap == 0 )
++                                p_rx_elem->cap = p_rx_elem->len;
++                        if ( success && ( p_rx_pend->frame_len < 3 ||
++                                          p_rx_pend->frame_len > p_rx_elem->cap ) ) {
++                                printk( KERN_ALERT
++                                        "RX frame %d from fiod %d dropped: bad length %d (buffer %d)\n",
++                                        p_rx_pend->frame_no, p_rx_pend->fiod.fiod,
++                                        p_rx_pend->frame_len, p_rx_elem->cap );
++                                success = false;
++                        }
+ 			if (!success) {
+ 				/* Just update error counts */
+ 				p_rx_elem->resp = false;

@@ -1,0 +1,50 @@
+--- a/fio/src/fiodriver/fioman.c
++++ b/fio/src/fiodriver/fioman.c
+@@ -3241,10 +3241,17 @@
+ 		/* See if current element frame no is what we are looking for */
+ 		if (FIOMSG_PAYLOAD( p_rx_frame )->frame_no == p_arg->rx_frame) {
+                         if (p_rx_frame->resp == false) {
++#ifdef FIOMAN_USERSPACE
++                                /* The daemon never sleeps: tell the shm front end to park this
++                                 * request.  It re-runs this function when read_wait is woken and
++                                 * returns -ETIMEDOUT itself once p_arg->timeout has elapsed. */
++                                return FIOMAN_WOULD_BLOCK;
++#else
+                                 ret = wait_event_interruptible_timeout(p_port->read_wait,
+                                         (p_rx_frame->resp == true), msecs_to_jiffies(p_arg->timeout));
+                                 if (ret == 0)
+                                         return -ETIMEDOUT;
++#endif
+                         }
+ #ifdef OLD_FRAME_READ
+ 			/* Copy frame addr+ctrl+frameno+frameinfo */
+--- a/fio/src/fiodriver/fiomsg.c
++++ b/fio/src/fiodriver/fiomsg.c
+@@ -689,7 +689,13 @@
+ 
+ void fiomsg_rx_notify( FIOMSG_RX_FRAME *frame, FIO_NOTIFY_INFO *notify_info )
+ {
++#ifdef FIOMAN_USERSPACE
++        /* drop entries of ended sessions first: their private data is gone */
++        struct fasync_struct *fa = (kc_fasync_prune(&frame->notify_async_queue),
++                                    frame->notify_async_queue);
++#else
+         struct fasync_struct *fa = frame->notify_async_queue;
++#endif
+         FIOMAN_PRIV_DATA *priv;
+ 	struct list_head	*p_app_elem;	/* Ptr to app element being examined */
+ 	FIOMAN_APP_FIOD		*p_app_fiod;	/* Ptr to app fiod structure */
+@@ -1163,7 +1169,13 @@
+ void fiomsg_tx_notify( FIOMSG_TX_FRAME *frame )
+ {
+         FIO_NOTIFY_INFO notify_info;
++#ifdef FIOMAN_USERSPACE
++        /* drop entries of ended sessions first: their private data is gone */
++        struct fasync_struct *fa = (kc_fasync_prune(&frame->notify_async_queue),
++                                    frame->notify_async_queue);
++#else
+         struct fasync_struct *fa = frame->notify_async_queue;
++#endif
+         FIOMAN_PRIV_DATA *priv;
+ 
+         notify_info.rx_frame = FIOMSG_PAYLOAD( frame )->frame_no;

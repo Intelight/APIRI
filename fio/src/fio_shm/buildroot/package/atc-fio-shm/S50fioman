@@ -1,0 +1,38 @@
+#!/bin/sh
+#
+# Start/stop the user-space FIO daemon.
+#
+# Options and environment go in /etc/default/fioman, for example:
+#   FIOMAN_ARGS="-r 50"                  real-time priority 50 (SCHED_FIFO + mlockall)
+#   export FIOMAN_SDLC_DEV="/dev/sp%ds"  serial port device name format
+#   export FIOMAN_GPIO_FAULTMON=faultmon FIOMAN_GPIO_TYPE=fiodriver   gpio line names
+#   export FIOMAN_DEBUG=1                driver messages on stderr
+#
+DAEMON=/usr/sbin/fioman
+PIDFILE=/var/run/fioman.pid
+FIOMAN_ARGS=""
+[ -r /etc/default/fioman ] && { set -a; . /etc/default/fioman; set +a; }
+
+start() {
+	if grep -q '^fiodriver ' /proc/modules 2>/dev/null; then
+		echo "fioman: fiodriver.ko is loaded and owns the serial ports; not starting" >&2
+		return 1
+	fi
+	# shared memory lives in /dev/shm
+	grep -q ' /dev/shm ' /proc/mounts || { mkdir -p /dev/shm && mount -t tmpfs tmpfs /dev/shm; }
+	printf 'Starting fioman: '
+	start-stop-daemon -S -q -b -m -p "$PIDFILE" -x "$DAEMON" -- $FIOMAN_ARGS && echo OK || echo FAIL
+}
+
+stop() {
+	printf 'Stopping fioman: '
+	start-stop-daemon -K -q -p "$PIDFILE" && echo OK || echo FAIL
+	rm -f "$PIDFILE"
+}
+
+case "$1" in
+	start)   start ;;
+	stop)    stop ;;
+	restart|reload) stop; sleep 1; start ;;
+	*)       echo "Usage: $0 {start|stop|restart}"; exit 1 ;;
+esac

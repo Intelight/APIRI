@@ -1,0 +1,45 @@
+config BR2_PACKAGE_ATC_FIO_SHM
+	bool "atc-fio-shm"
+	depends on BR2_USE_MMU                     # fork()
+	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL  # process-shared semaphores, TLS
+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_9  # C11 <stdatomic.h>
+	depends on !BR2_TOOLCHAIN_USES_UCLIBC      # uClibc builds use the "oldfio" revision: other API and driver
+	help
+	  User-space FIO: the fioman daemon plus a drop-in libfio.so that talks
+	  to it over shared memory, instead of the fiodriver.ko kernel module.
+
+	  fiodriver.ko and fioman cannot both own the serial ports: do not
+	  load the module on an image that runs fioman.
+
+	  Source: fio/src/fio_shm in the Intelight/APIRI repository.
+
+if BR2_PACKAGE_ATC_FIO_SHM
+
+config BR2_PACKAGE_ATC_FIO_SHM_VERSION
+	string "revision (tag, branch or commit)"
+	default "nextfio"
+	help
+	  A revision of the APIRI repository that contains fio/src/fio_shm.
+
+config BR2_PACKAGE_ATC_FIO_SHM_REPLACE_LIBFIO
+	bool "install libfio.so over the kernel-driver library"
+	help
+	  Applications then use fioman without being rebuilt.  Needs atc-fio-apiri
+	  (or equivalent) only for the headers at build time.
+
+	  When disabled, the library goes to /usr/lib/fio-shm so that both backends
+	  can live on one image; select it per process with
+	  LD_LIBRARY_PATH=/usr/lib/fio-shm.
+
+config BR2_PACKAGE_ATC_FIO_SHM_BENCH
+	bool "fio_cmp benchmark"
+	default y
+	help
+	  Installs fio_cmp and fio_cmp_report.sh, which time the FIO API calls
+	  fioapi_test makes and compare the kernel driver with fioman.
+
+endif
+
+comment "atc-fio-shm needs a glibc/musl toolchain with NPTL and gcc >= 4.9"
+	depends on BR2_USE_MMU
+	depends on !BR2_TOOLCHAIN_HAS_THREADS_NPTL || !BR2_TOOLCHAIN_GCC_AT_LEAST_4_9 || BR2_TOOLCHAIN_USES_UCLIBC
